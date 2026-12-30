@@ -119,7 +119,6 @@ parse_config:
     QK_BOOT:
       tap: $$mdi:progress-download$$
       type: bootloader
-    EE_CLR: $$mdi:backup-restore$$
     RGB_TOG: RGB on/off
     RGB_MOD: RGB next
     RGB_RMOD: RGB prev
@@ -130,6 +129,7 @@ parse_config:
     RGB_VAI: Bright +
     RGB_VAD: Bright -
     RGB_SPI: Speed +
+    RGB_SPD: Speed -
 
   qmk_keycode_map:
     # Symbols
@@ -179,6 +179,8 @@ parse_config:
     PMNS: "-"
     PAST: "*"
     PSLS: /
+    PDOT: .
+    PENT: { tap: $$mdi:keyboard-return$$, type: enter }
 
     # Modifiers
     LCTL: $$mdi:apple-keyboard-control$$
@@ -198,6 +200,7 @@ parse_config:
     RGHT: $$mdi:arrow-right-bold$$
     PGUP: PgUp
     PGDN: PgDn
+    PSCR: $$mdi:printer-outline$$
 
     # Whitespace
     ENT: { tap: $$mdi:keyboard-return$$, type: enter }
