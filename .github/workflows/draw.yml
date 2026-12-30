@@ -1,0 +1,33 @@
+name: Draw Keymap
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "borne/keyboard.json"
+      - "borne/keymaps/**"
+      - .github/workflows/draw.yml
+      - keymap_drawer.config.yaml
+
+jobs:
+  draw:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      COMMIT_MESSAGE: "[Draw] ${{ github.event.head_commit.message }}"
+    steps:
+      - uses: actions/checkout@v4
+      - name: Draw
+        run: |
+          pipx install keymap-drawer==0.23.0
+          keymap -c keymap_drawer.config.yaml parse -q borne/keymaps/vial/keymap.json -l BASE SYMBOL NUMBER SYSTEM -o keymap-drawer/borne.yaml
+          keymap -c keymap_drawer.config.yaml draw keymap-drawer/borne.yaml -j borne/keyboard.json -o keymap-drawer/borne.svg
+      - name: Commit
+        run: |
+          git add keymap-drawer
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "${COMMIT_MESSAGE%%$'\n'*}"
+          git push
