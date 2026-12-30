@@ -10,6 +10,12 @@ Vial firmware for the [BORNE Knobs Corne 4x6 (M57)](https://www.aliexpress.us/it
 
 [Editor](https://vial.rocks/)
 
+## Printable Guide
+
+[![Printable guide to the keyboard](guide/keyboard-guide.png)](guide/keyboard-guide.pdf)
+
+[Download the PDF](guide/keyboard-guide.pdf) (US Letter, landscape)
+
 ## Install
 
 > [!WARNING]
@@ -36,6 +42,19 @@ cp -r borne vial-qmk/keyboards/
 cp ld/*.ld vial-qmk/platforms/chibios/boards/common/ld/
 make -C vial-qmk borne:vial
 ```
+
+## Keymap Tools
+
+These read and write the keymap over USB on Linux, without flashing. They need Python 3 and permission to access the keyboard (see Vial's [udev rule](https://get.vial.today/manual/linux-udev.html)).
+
+```
+python3 tools/read-keymap.py > backup.txt                    # save the current keymap
+python3 tools/write-layers.py --restore backup.txt           # put a saved keymap back
+python3 tools/write-layers.py --restore tools/keymap.txt     # load the keymap in the printable guide
+python3 tools/write-layers.py                                # write only layers 1 to 3 of that keymap
+```
+
+They expect the seller's 6-layer firmware, not the 10-layer build from this repo.
 
 ## Credits
 
